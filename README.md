@@ -1,11 +1,5 @@
 # Mindful Breathing (PWA)
-
-โฟลเดอร์นี้พร้อมวางบน GitHub Pages ได้เลย ไม่ต้องติดตั้งหรือ build อะไรเพิ่ม
-
-## วางบน GitHub Pages
-1. สร้าง repository ใหม่ เช่น `mindful-breathing` แล้วอัปโหลดไฟล์ทั้งหมดในโฟลเดอร์นี้ไว้ที่ราก (ให้ `index.html` อยู่ชั้นนอกสุด)
-2. ไปที่ Settings → Pages เลือก Branch `main` และโฟลเดอร์ `/ (root)` แล้วกด Save
-3. รอประมาณ 1 นาที แล้วเปิด `https://<ชื่อผู้ใช้>.github.io/mindful-breathing/` ด้วย HTTPS
+https://keng14.github.io/mindful-breathing/
 
 ## ติดตั้งลงหน้าจอโฮม
 - iPhone (Safari): แตะปุ่มแชร์ แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"
