@@ -177,6 +177,10 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
 .ghost { min-height: 44px; border-radius: 14px; border: 1px solid var(--line); background: transparent; color: var(--ink-dim); font-size: calc(14px * var(--fs, 1)); cursor: pointer; }
 /* welcome (language first) */
 .sheet.center { align-items: center; padding: 16px; }
+.sheet.center, .sheet.page { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.sheet.page { align-items: stretch; }
+.sheet.page .plwrap { display: none; }
+.sheet.page .card { max-height: 100%; height: 100%; max-width: 520px; border: 0; border-radius: 0; background: transparent; align-content: start; padding-top: max(24px, env(safe-area-inset-top)); }
 .sheet.center .card { max-width: 440px; border-radius: 26px; border-bottom: 1px solid var(--line); gap: 22px; }
 .card .eyebrow { margin: 0 0 -10px; }
 .langs { display: grid; gap: 10px; }
@@ -215,6 +219,10 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
   h1 { font-size: calc(19px * var(--fs, 1)); }
   .panel-in { gap: 9px; } .pill { height: 32px; } .chip { min-height: 40px; } .go, .reset { height: 50px; } .reset { width: 50px; }
   .hint { font-size: calc(14px * var(--fs, 1)); } .pdesc { font-size: calc(13px * var(--fs, 1)); min-height: 2.9em; }
+}
+@media (min-width: 760px) {
+  .sheet.page { align-items: center; }
+  .sheet.page .card { height: auto; max-height: 92%; border: 1px solid var(--line); border-radius: 26px; background: var(--card); }
 }
 @media (prefers-reduced-motion: reduce) {
   .phase, .pill, .chip, .go, .icon-btn, .setup, .setup.collapsed { transition: none; }
@@ -316,7 +324,7 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
       <li data-i18n="step2"></li>
       <li data-i18n="step3"></li>
     </ol>
-    <div>
+    <div class="plwrap">
       <h3 data-i18n="patternsTitle">รูปแบบการหายใจ</h3>
       <ul class="plist" id="plist"></ul>
     </div>
@@ -405,6 +413,7 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
       </div>
       <p class="tip" data-i18n="goalNote"></p>
     </div>
+    <button class="ghost" id="introBtn" type="button" data-i18n="introAgain"></button>
     <button class="go" type="button" data-close data-i18n="close"></button>
   </div>
 </div>
@@ -439,7 +448,7 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
       motionTitle: 'ลดการเคลื่อนไหว', motionDesc: 'ปิดแอนิเมชันที่ไม่จำเป็น เช่น ฝุ่นแสงและกล้องที่ขยับเบาๆ เหมาะกับผู้ที่เวียนหัวง่าย',
       kbd: 'บนคอมพิวเตอร์: กด Space เพื่อเริ่มหรือหยุดชั่วคราว',
       msgs: ['แค่มาฝึกวันนี้ ก็เก่งมากแล้ว', 'ลมหายใจนี้เป็นของคุณ ค่อยๆ ไปทีละจังหวะ', 'ไม่ต้องทำให้สมบูรณ์แบบ แค่ได้เริ่มก็พอ', 'วันนี้ได้ให้เวลากับตัวเอง นับเป็นของขวัญเล็กๆ', 'ใจที่วุ่นวายสงบลงได้ เริ่มจากลมหายใจเดียว', 'ทีละลมหายใจ ทีละวัน ก็ไปไกลได้', 'ผ่อนไหล่ลง คลายกราม แล้วรู้สึกถึงตัวเอง', 'ขอบคุณที่ดูแลตัวเองนะ', 'ความต่อเนื่องสำคัญกว่าความนาน ฝึกสั้นๆ ก็มีค่า', 'ปล่อยเรื่องที่ผ่านไปแล้ว ไว้กับลมหายใจออก', 'คุณทำได้ดีกว่าที่คิดเสมอ', 'วันที่เหนื่อย ฝึกแค่หนึ่งนาทีก็พอ', 'ความสงบไม่ได้อยู่ไกล มันอยู่ในลมหายใจนี้เอง', 'พักสักครู่ ไม่ได้แปลว่าช้า แต่คือการเติมพลัง', 'ใจดีกับตัวเองให้มากขึ้นอีกนิดนะ', 'ขอให้วันนี้เป็นวันที่เบาสบาย', 'ทุกครั้งที่กลับมาที่ลมหายใจ คือการเริ่มใหม่ที่งดงาม', 'ร่างกายขอบคุณที่คุณหยุดฟังมัน', 'ไม่มีลมหายใจไหนผิด มีแต่ลมหายใจที่กำลังเรียนรู้', 'ก้าวเล็กๆ ที่ทำสม่ำเสมอ ยิ่งใหญ่กว่าที่คิด', 'พรุ่งนี้ค่อยว่ากัน ตอนนี้ขอแค่ลมหายใจนี้', 'ภูมิใจในตัวเองได้เลย วันนี้คุณมาแล้ว', 'ความสงบที่ได้ตอนนี้ พกติดตัวไปได้ตลอดวัน', 'ช้าลงนิดหนึ่ง ก็ยังไปถึงที่หมายเหมือนเดิม'],
-      n_sigh: 'ถอนหายใจ', d_sigh: 'สูดเข้าสองครั้งติดกัน แล้วผ่อนออกยาว ช่วยคลายเครียดได้เร็ว เหมาะกับการฝึกสั้น 1 นาที',
+      begin: 'เริ่มใช้งาน', introAgain: 'ดูหน้าแนะนำอีกครั้ง (เลือกภาษา + วิธีใช้)', n_sigh: 'ถอนหายใจ', d_sigh: 'สูดเข้าสองครั้งติดกัน แล้วผ่อนออกยาว ช่วยคลายเครียดได้เร็ว เหมาะกับการฝึกสั้น 1 นาที',
       n_coh: 'Coherent', d_coh: 'เข้า-ออกจังหวะละ 6 วินาที ราว 5 ครั้งต่อนาที ช่วยให้ใจนิ่งและสงบ',
       n_purse: 'ห่อปาก', d_purse: 'เข้าทางจมูก ออกช้าๆ ผ่านริมฝีปากที่ห่อ ยาวเป็นสองเท่าของลมเข้า ช่วยให้หายใจโล่ง',
       n_custom: 'กำหนดเอง', d_custom: 'ปรับวินาทีแต่ละช่วงเอง',
@@ -491,7 +500,7 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
       motionTitle: 'Reduce motion', motionDesc: 'Turns off optional animation such as drifting dust and the gentle camera sway. Helpful if motion makes you dizzy.',
       kbd: 'On a computer: press Space to start or pause.',
       msgs: ['Showing up today is already a win.', 'This breath is yours. Take it one beat at a time.', 'It doesn\'t have to be perfect. Starting is enough.', 'Time for yourself is a small gift.', 'A busy mind can settle, starting with a single breath.', 'One breath, one day at a time, goes a long way.', 'Drop your shoulders, soften your jaw, and feel yourself here.', 'Thank you for taking care of yourself.', 'Consistency beats length. Even a short practice counts.', 'Let the past go with the out-breath.', 'You\'re doing better than you think.', 'On a tired day, one minute is plenty.', 'Calm isn\'t far away. It\'s in this breath.', 'Resting isn\'t slow. It\'s refuelling.', 'Be a little kinder to yourself today.', 'May the rest of your day feel light.', 'Every return to the breath is a fresh start.', 'Your body thanks you for listening.', 'No breath is wrong, only one that\'s still learning.', 'Small steps, taken often, add up to more than you think.', 'Tomorrow can wait. For now, just this breath.', 'Be proud. You showed up today.', 'Carry this calm with you through the day.', 'Slowing down a little still gets you there.'],
-      n_sigh: 'Sigh', d_sigh: 'Two quick sips in, then one long breath out. Calms stress fast. Great for a 1-minute reset.',
+      begin: 'Start', introAgain: 'Show the intro again (language + how to use)', n_sigh: 'Sigh', d_sigh: 'Two quick sips in, then one long breath out. Calms stress fast. Great for a 1-minute reset.',
       n_coh: 'Coherent', d_coh: 'Six seconds in, six out: about 5 breaths a minute. Settles the mind.',
       n_purse: 'Pursed lip', d_purse: 'In through the nose, out slowly through pursed lips, twice as long as the inhale. Eases breathing.',
       n_custom: 'Custom', d_custom: 'Set the seconds for each phase yourself.',
@@ -543,7 +552,7 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
       motionTitle: '减少动态效果', motionDesc: '关闭非必要的动画，如飘浮光点和镜头轻微摇摆，适合容易头晕的人。',
       kbd: '在电脑上：按空格键开始或暂停。',
       msgs: ['今天愿意来练习，就已经很棒了。', '这一口气属于你，一拍一拍慢慢来。', '不必完美，开始就足够了。', '给自己留一点时间，是一份小小的礼物。', '纷乱的心可以安静下来，从一口呼吸开始。', '一口气、一天一天，也能走得很远。', '放松肩膀，松开下巴，感受此刻的自己。', '谢谢你照顾自己。', '坚持比时长更重要，短短的练习也有价值。', '让过去的事随着呼气放下。', '你做得比自己想的更好。', '疲惫的日子，一分钟就够了。', '平静并不遥远，就在这一口呼吸里。', '休息不是慢，而是在补充能量。', '今天对自己再温柔一点。', '愿你今天剩下的时间轻松自在。', '每一次回到呼吸，都是一次美好的重新开始。', '身体感谢你愿意停下来倾听它。', '没有错的呼吸，只有还在学习的呼吸。', '小小的步伐，持之以恒，比想象中更有力量。', '明天的事明天再说，现在只有这一口气。', '为自己骄傲吧，今天你来了。', '把这份平静带着走过一整天。', '慢一点，也一样能到达。'],
-      n_sigh: '叹息式', d_sigh: '连吸两口气，再缓慢长呼，快速缓解压力，适合 1 分钟短练。',
+      begin: '开始使用', introAgain: '再次查看引导（语言 + 使用方法）', n_sigh: '叹息式', d_sigh: '连吸两口气，再缓慢长呼，快速缓解压力，适合 1 分钟短练。',
       n_coh: '共振呼吸', d_coh: '吸 6 秒、呼 6 秒，约每分钟 5 次，帮助内心平稳。',
       n_purse: '缩唇', d_purse: '用鼻吸气，缩唇缓慢呼出，时长为吸气的两倍，让呼吸更顺畅。',
       n_custom: '自定义', d_custom: '自己设定每一步的秒数。',
@@ -1322,11 +1331,13 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
     var c = el.querySelector('.card'); c.scrollTop = 0;
     try { c.focus({ preventScroll: true }); } catch (e) { c.focus(); }
   }
+  function setGuideBtn(onb) { var b = $('closeGuide'); b.dataset.i18n = onb ? 'begin' : 'gotIt'; b.textContent = T(onb ? 'begin' : 'gotIt'); }
+  function showGuideStep() { $('stepTag').hidden = false; $('sheet').classList.add('page'); setGuideBtn(true); openSheet($('sheet')); }
   function closeSheet() {
     if (!openEl) return;
     var el = openEl; openEl = null; el.hidden = true;
     try { appEl.inert = false; } catch (e) {}
-    if (el.id === 'sheet') { $('stepTag').hidden = true; if (!seen) { seen = true; persist(); } }
+    if (el.id === 'sheet') { $('stepTag').hidden = true; el.classList.remove('page'); setGuideBtn(false); if (!seen) { seen = true; persist(); } }
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
   sheets.forEach(function (el) {
@@ -1345,6 +1356,11 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
   btnHelp.addEventListener('click', function () { openSheet($('sheet')); });
   btnStats.addEventListener('click', function () { renderStats(); openSheet($('statsSheet')); });
   btnSet.addEventListener('click', function () { syncToggles(); openSheet($('setSheet')); });
+  $('introBtn').addEventListener('click', function () {
+    closeSheet();
+    Array.prototype.forEach.call($('welcome').querySelectorAll('.langopt'), function (b) { b.classList.toggle('rec', b.dataset.lang === lang); });
+    openSheet($('welcome'));
+  });
   $('clearBtn').addEventListener('click', function () {
     var b = $('clearBtn');
     if (!clearArmed) { clearArmed = true; b.textContent = T('clearSure'); clearTimeout(clearTimer); clearTimer = setTimeout(function () { clearArmed = false; b.textContent = T('clear'); }, 4000); return; }
@@ -1397,12 +1413,12 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
     b.classList.toggle('rec', b.dataset.lang === lang);
     b.addEventListener('click', function () {
       setLang(b.dataset.lang); closeSheet();
-      $('stepTag').hidden = false; openSheet($('sheet'));   // page 2: how to use
+      showGuideStep();   // page 2: how to use
     });
   });
   if (!seen) {
     if (!langChosen) openSheet($('welcome'));              // page 1: language
-    else { $('stepTag').hidden = false; openSheet($('sheet')); }
+    else showGuideStep();
   }
   requestAnimationFrame(function () { var sel = pbtns.filter(function (b) { return b.dataset.p === pattern; })[0]; if (sel) centerCard(sel); });
   requestAnimationFrame(frame);
